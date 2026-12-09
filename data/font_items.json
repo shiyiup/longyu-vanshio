@@ -1,0 +1,224 @@
+{
+ "items": [
+  {
+   "id": "F-001",
+   "cat": "font",
+   "group": "西文字体",
+   "name": "哥特体",
+   "nameEn": "Gothic",
+   "prompt": "哥特体，中世纪哥特黑体，尖锐笔画，垂直密集，宗教与魔法氛围，文字设计",
+   "sample": "哥特体",
+   "promptFull": "画面主体为“字体设计”四个字，采用哥特体（Gothic）风格。中世纪哥特黑体，尖锐笔画，垂直密集，宗教与魔法氛围。字体清晰完整，居中构图，海报级排版。",
+   "img": "assets/fonts/lark/F-001.webp"
+  },
+  {
+   "id": "F-002",
+   "cat": "font",
+   "group": "字形造型",
+   "name": "像素字体",
+   "nameEn": "Pixel Font",
+   "prompt": "像素字体，8-bit 像素点阵字，方块颗粒，复古电子游戏感，文字设计",
+   "sample": "像素字体",
+   "promptFull": "画面主体为“字体设计”四个字，采用像素字体（Pixel Font）风格。8-bit 像素点阵字，方块颗粒，复古电子游戏感。字体清晰完整，居中构图，海报级排版。",
+   "img": "assets/fonts/lark/F-002.webp"
+  },
+  {
+   "id": "F-003",
+   "cat": "font",
+   "group": "质感特效",
+   "name": "立体金属质感黑体",
+   "nameEn": "3D Metallic Sans",
+   "prompt": "立体金属质感黑体，粗黑体，3D 立体浮雕，镜面金属光泽，铬合金反射，文字设计",
+   "sample": "立体金属质感黑体",
+   "promptFull": "画面主体为“字体设计”四个字，采用立体金属质感黑体（3D Metallic Sans）风格。粗黑体，3D 立体浮雕，镜面金属光泽，铬合金反射。字体清晰完整，居中构图，海报级排版。",
+   "img": "assets/fonts/lark/F-003.webp"
+  },
+  {
+   "id": "F-004",
+   "cat": "font",
+   "group": "西文字体",
+   "name": "英文花体",
+   "nameEn": "English Script",
+   "prompt": "英文花体，英文花体书法，连笔涡卷，优雅婚礼请柬与商标感，文字设计",
+   "sample": "英文花体",
+   "promptFull": "画面主体为“字体设计”四个字，采用英文花体（English Script）风格。英文花体书法，连笔涡卷，优雅婚礼请柬与商标感。字体清晰完整，居中构图，海报级排版。",
+   "img": "assets/fonts/lark/F-004.webp"
+  },
+  {
+   "id": "F-005",
+   "cat": "font",
+   "group": "质感特效",
+   "name": "创意手写体",
+   "nameEn": "Creative Handwriting",
+   "prompt": "创意手写体，自由手写涂鸦字体，笔触随性，个性签名与海报标题，文字设计",
+   "sample": "创意手写体",
+   "promptFull": "画面主体为“字体设计”四个字，采用创意手写体（Creative Handwriting）风格。自由手写涂鸦字体，笔触随性，个性签名与海报标题。字体清晰完整，居中构图，海报级排版。",
+   "img": "assets/fonts/lark/F-005.webp"
+  },
+  {
+   "id": "F-006",
+   "cat": "font",
+   "group": "质感特效",
+   "name": "可爱3D立体风格",
+   "nameEn": "Cute 3D Style",
+   "prompt": "可爱3D立体风格，圆润 3D 立体卡通字，糖果色，柔软塑料质感，可爱俏皮，文字设计",
+   "sample": "可爱3D立体风格",
+   "promptFull": "画面主体为“字体设计”四个字，采用可爱3D立体风格（Cute 3D Style）风格。圆润 3D 立体卡通字，糖果色，柔软塑料质感，可爱俏皮。字体清晰完整，居中构图，海报级排版。",
+   "img": "assets/fonts/lark/F-006.webp"
+  },
+  {
+   "id": "F-007",
+   "cat": "font",
+   "group": "西文字体",
+   "name": "Graffiti font",
+   "nameEn": "Graffiti",
+   "prompt": "Graffiti font，街头涂鸦字体，喷漆笔触，气泡字与粗描边，嘻哈街头感，文字设计",
+   "sample": "Graffiti font",
+   "promptFull": "画面主体为“字体设计”四个字，采用Graffiti font（Graffiti）风格。街头涂鸦字体，喷漆笔触，气泡字与粗描边，嘻哈街头感。字体清晰完整，居中构图，海报级排版。",
+   "img": "assets/fonts/lark/F-007.webp"
+  },
+  {
+   "id": "F-008",
+   "cat": "font",
+   "group": "西文字体",
+   "name": "无衬线体",
+   "nameEn": "Sans-serif",
+   "prompt": "无衬线体，无衬线字体，笔画等粗，几何简洁，现代国际主义，文字设计",
+   "sample": "无衬线体",
+   "promptFull": "画面主体为“字体设计”四个字，采用无衬线体（Sans-serif）风格。无衬线字体，笔画等粗，几何简洁，现代国际主义。字体清晰完整，居中构图，海报级排版。",
+   "img": "assets/fonts/lark/F-008.webp"
+  },
+  {
+   "id": "F-009",
+   "cat": "font",
+   "group": "西文字体",
+   "name": "有衬线体",
+   "nameEn": "Serif",
+   "prompt": "有衬线体，衬线字体，笔画有装饰脚，杂志出版与古典优雅气质，文字设计",
+   "sample": "有衬线体",
+   "promptFull": "画面主体为“字体设计”四个字，采用有衬线体（Serif）风格。衬线字体，笔画有装饰脚，杂志出版与古典优雅气质。字体清晰完整，居中构图，海报级排版。",
+   "img": "assets/fonts/lark/F-009.webp"
+  },
+  {
+   "id": "F-010",
+   "cat": "font",
+   "group": "字形造型",
+   "name": "弯曲字体",
+   "nameEn": "Curved Type",
+   "prompt": "弯曲字体，字形沿波浪曲线扭曲变形，流动弹性和动感，文字设计",
+   "sample": "弯曲字体",
+   "promptFull": "画面主体为“字体设计”四个字，采用弯曲字体（Curved Type）风格。字形沿波浪曲线扭曲变形，流动弹性和动感。字体清晰完整，居中构图，海报级排版。",
+   "img": "assets/fonts/lark/F-010.webp"
+  },
+  {
+   "id": "F-011",
+   "cat": "font",
+   "group": "字形造型",
+   "name": "尖锐体",
+   "nameEn": "Sharp Type",
+   "prompt": "尖锐体，尖锐棱角字体，锋利三角形笔画，攻击性与速度感，文字设计",
+   "sample": "尖锐体",
+   "promptFull": "画面主体为“字体设计”四个字，采用尖锐体（Sharp Type）风格。尖锐棱角字体，锋利三角形笔画，攻击性与速度感。字体清晰完整，居中构图，海报级排版。",
+   "img": "assets/fonts/lark/F-011.webp"
+  },
+  {
+   "id": "F-012",
+   "cat": "font",
+   "group": "质感特效",
+   "name": "金属字体",
+   "nameEn": "Metallic Type",
+   "prompt": "金属字体，金属拉丝字面，冷色高光反射，工业科技感，文字设计",
+   "sample": "金属字体",
+   "promptFull": "画面主体为“字体设计”四个字，采用金属字体（Metallic Type）风格。金属拉丝字面，冷色高光反射，工业科技感。字体清晰完整，居中构图，海报级排版。",
+   "img": "assets/fonts/lark/F-012.webp"
+  },
+  {
+   "id": "F-013",
+   "cat": "font",
+   "group": "中文字体",
+   "name": "细黑体",
+   "nameEn": "Light Sans",
+   "prompt": "细黑体，中文细黑体，笔画纤细等粗，轻盈现代，适合小标题，文字设计",
+   "sample": "细黑体",
+   "promptFull": "画面主体为“字体设计”四个字，采用细黑体（Light Sans）风格。中文细黑体，笔画纤细等粗，轻盈现代，适合小标题。字体清晰完整，居中构图，海报级排版。",
+   "img": "assets/fonts/lark/F-013.webp"
+  },
+  {
+   "id": "F-014",
+   "cat": "font",
+   "group": "中文字体",
+   "name": "粗圆体",
+   "nameEn": "Bold Round",
+   "prompt": "粗圆体，中文粗圆体，笔画粗壮末端圆润，亲和可爱，文字设计",
+   "sample": "粗圆体",
+   "promptFull": "画面主体为“字体设计”四个字，采用粗圆体（Bold Round）风格。中文粗圆体，笔画粗壮末端圆润，亲和可爱。字体清晰完整，居中构图，海报级排版。",
+   "img": "assets/fonts/lark/F-014.webp"
+  },
+  {
+   "id": "F-015",
+   "cat": "font",
+   "group": "中文字体",
+   "name": "粗尖体",
+   "nameEn": "Bold Sharp",
+   "prompt": "粗尖体，中文粗尖体，笔画粗壮末端尖锐，力量感与冲击力，文字设计",
+   "sample": "粗尖体",
+   "promptFull": "画面主体为“字体设计”四个字，采用粗尖体（Bold Sharp）风格。中文粗尖体，笔画粗壮末端尖锐，力量感与冲击力。字体清晰完整，居中构图，海报级排版。",
+   "img": "assets/fonts/lark/F-015.webp"
+  },
+  {
+   "id": "F-016",
+   "cat": "font",
+   "group": "中文字体",
+   "name": "可爱体",
+   "nameEn": "Cute Type",
+   "prompt": "可爱体，中文可爱体，圆润胖字形，童趣甜美，萌系设计，文字设计",
+   "sample": "可爱体",
+   "promptFull": "画面主体为“字体设计”四个字，采用可爱体（Cute Type）风格。中文可爱体，圆润胖字形，童趣甜美，萌系设计。字体清晰完整，居中构图，海报级排版。",
+   "img": "assets/fonts/lark/F-016.webp"
+  },
+  {
+   "id": "F-017",
+   "cat": "font",
+   "group": "中文字体",
+   "name": "毛笔书法体",
+   "nameEn": "Brush Calligraphy",
+   "prompt": "毛笔书法体，中文毛笔书法，提按顿挫与飞白，传统东方气韵，文字设计",
+   "sample": "毛笔书法体",
+   "promptFull": "画面主体为“字体设计”四个字，采用毛笔书法体（Brush Calligraphy）风格。中文毛笔书法，提按顿挫与飞白，传统东方气韵。字体清晰完整，居中构图，海报级排版。",
+   "img": "assets/fonts/lark/F-017.webp"
+  },
+  {
+   "id": "F-018",
+   "cat": "font",
+   "group": "中文字体",
+   "name": "黑体",
+   "nameEn": "Heiti Sans",
+   "prompt": "黑体，中文黑体，笔画等粗端正，屏幕上清晰可读，现代标准字体，文字设计",
+   "sample": "黑体",
+   "promptFull": "画面主体为“字体设计”四个字，采用黑体（Heiti Sans）风格。中文黑体，笔画等粗端正，屏幕上清晰可读，现代标准字体。字体清晰完整，居中构图，海报级排版。",
+   "img": "assets/fonts/lark/F-018.webp"
+  }
+ ],
+ "groups": [
+  {
+   "name": "西文字体",
+   "en": "Latin Type",
+   "desc": "哥特、花体、衬线与无衬线，西文字母的性格谱系"
+  },
+  {
+   "name": "中文字体",
+   "en": "Chinese Type",
+   "desc": "黑体、圆体、书法体，汉字笔画的温度与力度"
+  },
+  {
+   "name": "字形造型",
+   "en": "Letterform",
+   "desc": "点阵、弯曲、尖锐，把字形本身当作造型语言"
+  },
+  {
+   "name": "质感特效",
+   "en": "Texture & FX",
+   "desc": "金属、3D 与手写特效，让文字拥有材质和体积"
+  }
+ ]
+}

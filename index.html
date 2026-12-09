@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>万象集 VANSHIO</title>
+<meta name="description" content="把视觉风格拆成可学习、可复制的提示词资产。">
+<script>try{var _t=localStorage.getItem('vanshio-theme');if(_t==='dark'||_t==='light')document.documentElement.dataset.theme=_t}catch(e){}</script>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="home-page">
+
+<header class="site-head">
+  <a class="brand" href="index.html" title="返回首页">
+    <img class="mark" src="assets/logo.webp" alt="万象集" width="30" height="30">
+    <span class="brand-txt"><strong>万象集 <span class="brand-en">VANSHIO</span></strong></span>
+  </a>
+  <nav class="head-nav" id="headNav" aria-label="全站分类">
+    <div class="head-nav-list" id="headNavList"></div>
+    <div class="head-nav-more-wrap" hidden>
+      <button class="head-nav-more" id="headNavMore" type="button" aria-label="更多分类" aria-expanded="false">···</button>
+      <div class="head-nav-dropdown" id="headNavDropdown" hidden></div>
+    </div>
+  </nav>
+  <div class="head-tools" id="headTools">
+  <div class="head-search" id="headSearch">
+    <button class="htool search-trigger" id="searchBtn" type="button" title="搜索" aria-label="搜索" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+    </button>
+    <input id="q" class="head-search-input" type="search" placeholder="搜大类、风格、提示词…" autocomplete="off" tabindex="-1" aria-label="搜索">
+    <button class="head-search-clear" id="searchClear" type="button" aria-label="清空搜索" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+    <button class="htool" id="shareBtn" type="button" title="分享" aria-label="分享">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>
+    </button>
+    <button class="htool" id="themeBtn" type="button" title="明暗切换" aria-label="明暗切换">
+      <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  <div class="head-menu" id="headMenu">
+    <button class="htool menu-btn" id="menuBtn" type="button" title="分类菜单" aria-label="分类菜单" aria-expanded="false">
+      <svg class="ico-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="menu-panel" id="menuPanel" hidden></div>
+  </div>
+  </div>
+</header>
+
+<section class="poster">
+  <svg class="poster-geo" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="1440" height="420" fill="#F1E3BF"/>
+    <circle cx="1195" cy="112" r="98" fill="#C1432C"/>
+    <rect x="1010" y="150" width="150" height="182" fill="#BDA171"/>
+    <circle cx="1085" cy="205" r="26" fill="#C1432C"/>
+    <path d="M1300 420 A105 105 0 0 0 1510 420 Z" fill="#202020"/>
+    <rect x="880" y="0" width="6" height="420" fill="#202020"/>
+    <path d="M900 300 A80 80 0 0 1 1060 300 Z" fill="#202020"/>
+    <circle cx="1372" cy="330" r="30" fill="#BDA171"/>
+    <rect x="760" y="0" width="3" height="420" fill="#202020" opacity=".5"/>
+    <path d="M640 420 A118 118 0 0 1 876 420 Z" fill="#BDA171" opacity=".7"/>
+  </svg>
+  <div class="poster-mark" aria-hidden="true">V</div>
+  <div class="poster-inner">
+    <div class="poster-copy">
+      <div class="eyebrow"><span></span> VISUAL ASSET SYSTEM / 2026</div>
+      <h1>把看到的好东西，<br><em>变成能复制的能力。</em></h1>
+      <p class="lede">九个大类的视觉语言库：画风、材质、摄影、设计、艺术、光、镜头、字体与色彩。<br>点进任意一类，左边选方向，右边看全部，一键复制提示词。</p>
+      <div class="hero-stats" id="heroStats"></div>
+    </div>
+    <div class="poster-art" id="posterArt" aria-hidden="true">
+      <span class="stamp">CURATED<br>BY VANSHIO<br>2026</span>
+    </div>
+  </div>
+</section>
+
+<main class="home-main">
+  <section class="block">
+    <div class="cat-grid" id="catGrid"></div>
+    <div class="how-note-wrap" id="howNote"></div>
+  </section>
+</main>
+
+<footer class="home-footer author-footer">
+  <div class="author-main">
+    <b class="author-kicker">ABOUT THE CURATOR</b>
+    <h2>关于整理这套库的初衷</h2>
+    <p>做设计十几年，越来越觉得：好作品不是凭感觉撞出来的，而是有一套能被拆开、被说清、被复用的视觉语言。万象集就是把这些语言收集起来——画风、材质、光影、镜头、字体、色彩，一条条标注，一张张配图，做成能一键复制的提示词资产。</p>
+    <p>它既是我的私人速查手册，也是给同路人的一份索引。看到好东西，别只是收藏，把它变成你自己的能力。</p>
+  </div>
+  <div class="author-side">
+    <b class="author-kicker">FIND ME ONLINE</b>
+    <div class="author-id">龙御2037<span>AI 设计顾问</span></div>
+    <ul class="social-list">
+      <li><span class="soc-dot"></span>视频号<b>龙御2037</b></li>
+      <li><span class="soc-dot"></span>公众号<b>龙御2037</b></li>
+      <li><span class="soc-dot"></span>抖音<b>龙御2037</b></li>
+      <li><span class="soc-dot"></span>小红书<b>龙御2037</b></li>
+      <li><span class="soc-dot"></span>B 站<b>龙御2037</b></li>
+    </ul>
+    <p class="author-note">平台同名，具体账号以各平台搜索为准。<br>万象集 VANSHIO · 本地运行 · 无需联网</p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" title="回到顶部" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 6-6 6 6"/><path d="M12 8v11"/></svg>
+</button>
+
+<script src="data/dataset.js"></script>
+<script src="data/lark_dataset.js"></script>
+<script src="js/config.js"></script>
+<script src="js/home.js"></script>
+<script src="js/head.js"></script>
+<script src="js/favorites.js"></script>
+</body>
+</html>

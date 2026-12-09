@@ -1,0 +1,32 @@
+total 1286 unique tokens, todo 1174
+50/1174  fail=0  27s  eta 615s
+100/1174  fail=0  51s  eta 546s
+150/1174  fail=0  79s  eta 540s
+200/1174  fail=0  117s  eta 568s
+250/1174  fail=0  180s  eta 666s
+Traceback (most recent call last):
+  File "D:\我的知识库\.AI实验室\48-longyu视觉库\build\09_lark_images.py", line 67, in <module>
+    token, err = f.result()
+                 ~~~~~~~~^^
+  File "C:\Users\Administrator\.workbuddy\binaries\python\versions\3.13.12.old.1020\Lib\concurrent\futures\_base.py", line 453, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Administrator\.workbuddy\binaries\python\versions\3.13.12.old.1020\Lib\concurrent\futures\_base.py", line 402, in __get_result
+    raise self._exception
+  File "C:\Users\Administrator\.workbuddy\binaries\python\versions\3.13.12.old.1020\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "D:\我的知识库\.AI实验室\48-longyu视觉库\build\09_lark_images.py", line 38, in fetch
+    p = subprocess.run(
+        [NODE, RUN, "docs", "+media-preview", "--token", token,
+         "--output", f"{TMP}/{token}", "--as", "user"],
+        capture_output=True, text=True, timeout=90,
+    )
+  File "C:\Users\Administrator\.workbuddy\binaries\python\versions\3.13.12.old.1020\Lib\subprocess.py", line 556, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.workbuddy\binaries\python\versions\3.13.12.old.1020\Lib\subprocess.py", line 1222, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\.workbuddy\binaries\python\versions\3.13.12.old.1020\Lib\subprocess.py", line 1665, in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+subprocess.TimeoutExpired: Command '['C:\\Users\\Administrator\\.workbuddy\\binaries\\node\\versions\\22.22.2-6\\node.exe', 'C:\\Users\\Administrator\\.workbuddy\\binaries\\node\\cli-connector-packages\\node_modules\\@larksuite\\cli\\scripts\\run.js', 'docs', '+media-preview', '--token', 'KmM3bSTshoQecVxXm7mcCfuznnc', '--output', 'data/_lark_tmp/KmM3bSTshoQecVxXm7mcCfuznnc', '--as', 'user']' timed out after 90 seconds

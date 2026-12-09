@@ -1,0 +1,1226 @@
+[
+ {
+  "id": "C-01",
+  "sheet": 1,
+  "category": "blue",
+  "category_zh": "经典蓝系",
+  "category_en": "Classic Blue",
+  "name_zh": "克莱因蓝",
+  "name_en": "Klein Blue",
+  "quote_zh": "纯粹之蓝 通向无限",
+  "quote_en": "A DEEPER TOMORROW",
+  "image": "../../../images/colors/C-01.webp",
+  "sheet_image": "../../../images/colors/sheet_01.webp",
+  "prompt_zh": "主题色：克莱因蓝（Klein Blue）。",
+  "prompt_en": "Theme color: Klein Blue.",
+  "hex": "#0143C5",
+  "rgb": [
+   1,
+   67,
+   197
+  ],
+  "hsl": [
+   220,
+   99,
+   39
+  ],
+  "ramp": [
+   "#D3DFF8",
+   "#8BADEE",
+   "#0143C5",
+   "#012B7E",
+   "#001337"
+  ],
+  "text_on": "#FFFFFF"
+ },
+ {
+  "id": "C-02",
+  "sheet": 1,
+  "category": "blue",
+  "category_zh": "经典蓝系",
+  "category_en": "Classic Blue",
+  "name_zh": "马若雷勒蓝",
+  "name_en": "Majorelle Blue",
+  "quote_zh": "热带的阳光 也偏爱这抹蓝",
+  "quote_en": "A BRIGHTER PLACE",
+  "image": "../../../images/colors/C-02.webp",
+  "sheet_image": "../../../images/colors/sheet_01.webp",
+  "prompt_zh": "主题色：马若雷勒蓝（Majorelle Blue）。",
+  "prompt_en": "Theme color: Majorelle Blue.",
+  "hex": "#2561F1",
+  "rgb": [
+   37,
+   97,
+   241
+  ],
+  "hsl": [
+   222,
+   88,
+   55
+  ],
+  "ramp": [
+   "#D5DFF6",
+   "#91ABE8",
+   "#2561F1",
+   "#0C42C2",
+   "#082B7F"
+  ],
+  "text_on": "#FFFFFF"
+ },
+ {
+  "id": "C-03",
+  "sheet": 1,
+  "category": "blue",
+  "category_zh": "经典蓝系",
+  "category_en": "Classic Blue",
+  "name_zh": "普鲁士蓝",
+  "name_en": "Prussian Blue",
+  "quote_zh": "理性的深邃 沉淀思想",
+  "quote_en": "A CALMER MIND",
+  "image": "../../../images/colors/C-03.webp",
+  "sheet_image": "../../../images/colors/sheet_01.webp",
+  "prompt_zh": "主题色：普鲁士蓝（Prussian Blue）。",
+  "prompt_en": "Theme color: Prussian Blue.",
+  "hex": "#1A3F6D",
+  "rgb": [
+   26,
+   63,
+   109
+  ],
+  "hsl": [
+   213,
+   61,
+   26
+  ],
+  "ramp": [
+   "#DAE4F1",
+   "#9EB9DB",
+   "#1A3F6D",
+   "#0C1E33",
+   "#060E19"
+  ],
+  "text_on": "#FFFFFF"
+ },
+ {
+  "id": "C-04",
+  "sheet": 1,
+  "category": "blue",
+  "category_zh": "经典蓝系",
+  "category_en": "Classic Blue",
+  "name_zh": "钴蓝",
+  "name_en": "Cobalt Blue",
+  "quote_zh": "清晰而充满生命力 日常亦可动人",
+  "quote_en": "A BRIGHTER DAY",
+  "image": "../../../images/colors/C-04.webp",
+  "sheet_image": "../../../images/colors/sheet_01.webp",
+  "prompt_zh": "主题色：钴蓝（Cobalt Blue）。",
+  "prompt_en": "Theme color: Cobalt Blue.",
+  "hex": "#1C70EE",
+  "rgb": [
+   28,
+   112,
+   238
+  ],
+  "hsl": [
+   216,
+   86,
+   52
+  ],
+  "ramp": [
+   "#D5E2F6",
+   "#92B4E7",
+   "#1C70EE",
+   "#0E51B5",
+   "#093373"
+  ],
+  "text_on": "#FFFFFF"
+ },
+ {
+  "id": "C-05",
+  "sheet": 1,
+  "category": "blue",
+  "category_zh": "经典蓝系",
+  "category_en": "Classic Blue",
+  "name_zh": "群青",
+  "name_en": "Ultramarine",
+  "quote_zh": "跨越时光的蓝 诗意而永恒",
+  "quote_en": "A MORE POETIC LIFE",
+  "image": "../../../images/colors/C-05.webp",
+  "sheet_image": "../../../images/colors/sheet_01.webp",
+  "prompt_zh": "主题色：群青（Ultramarine）。",
+  "prompt_en": "Theme color: Ultramarine.",
+  "hex": "#092F9E",
+  "rgb": [
+   9,
+   47,
+   158
+  ],
+  "hsl": [
+   225,
+   89,
+   33
+  ],
+  "ramp": [
+   "#D4DDF7",
+   "#90A7E9",
+   "#092F9E",
+   "#051B5A",
+   "#02091D"
+  ],
+  "text_on": "#FFFFFF"
+ },
+ {
+  "id": "C-06",
+  "sheet": 1,
+  "category": "blue",
+  "category_zh": "经典蓝系",
+  "category_en": "Classic Blue",
+  "name_zh": "孔雀蓝",
+  "name_en": "Peacock Blue",
+  "quote_zh": "优雅而神秘 生而独特",
+  "quote_en": "A RARER BEAUTY",
+  "image": "../../../images/colors/C-06.webp",
+  "sheet_image": "../../../images/colors/sheet_01.webp",
+  "prompt_zh": "主题色：孔雀蓝（Peacock Blue）。",
+  "prompt_en": "Theme color: Peacock Blue.",
+  "hex": "#026EA2",
+  "rgb": [
+   2,
+   110,
+   162
+  ],
+  "hsl": [
+   200,
+   98,
+   32
+  ],
+  "ramp": [
+   "#D3ECF8",
+   "#8CCEED",
+   "#026EA2",
+   "#013E5B",
+   "#00151E"
+  ],
+  "text_on": "#FFFFFF"
+ },
+ {
+  "id": "C-07",
+  "sheet": 2,
+  "category": "green",
+  "category_zh": "清新绿系",
+  "category_en": "Fresh Green",
+  "name_zh": "蒂芙尼蓝",
+  "name_en": "Tiffany Blue",
+  "quote_zh": "把美好封存 让日常闪闪发光",
+  "quote_en": "A SWEETER LIFE",
+  "image": "../../../images/colors/C-07.webp",
+  "sheet_image": "../../../images/colors/sheet_02.webp",
+  "prompt_zh": "主题色：蒂芙尼蓝（Tiffany Blue）。",
+  "prompt_en": "Theme color: Tiffany Blue.",
+  "hex": "#6FD9DD",
+  "rgb": [
+   111,
+   217,
+   221
+  ],
+  "hsl": [
+   182,
+   62,
+   65
+  ],
+  "ramp": [
+   "#DAF0F1",
+   "#9ED9DB",
+   "#6FD9DD",
+   "#35CACF",
+   "#249599"
+  ],
+  "text_on": "#141414"
+ },
+ {
+  "id": "C-08",
+  "sheet": 2,
+  "category": "green",
+  "category_zh": "清新绿系",
+  "category_en": "Fresh Green",
+  "name_zh": "湖蓝",
+  "name_en": "Cerulean Blue",
+  "quote_zh": "盛夏的光影 让心也变得轻盈",
+  "quote_en": "A LIGHTER SUMMER",
+  "image": "../../../images/colors/C-08.webp",
+  "sheet_image": "../../../images/colors/sheet_02.webp",
+  "prompt_zh": "主题色：湖蓝（Cerulean Blue）。",
+  "prompt_en": "Theme color: Cerulean Blue.",
+  "hex": "#59B1E9",
+  "rgb": [
+   89,
+   177,
+   233
+  ],
+  "hsl": [
+   203,
+   77,
+   63
+  ],
+  "ramp": [
+   "#D7E9F4",
+   "#97C5E3",
+   "#59B1E9",
+   "#1D93DD",
+   "#15699E"
+  ],
+  "text_on": "#141414"
+ },
+ {
+  "id": "C-09",
+  "sheet": 2,
+  "category": "green",
+  "category_zh": "清新绿系",
+  "category_en": "Fresh Green",
+  "name_zh": "薄荷绿",
+  "name_en": "Mint Green",
+  "quote_zh": "清新的气息 让生活更干净",
+  "quote_en": "A FRESHER YOU",
+  "image": "../../../images/colors/C-09.webp",
+  "sheet_image": "../../../images/colors/sheet_02.webp",
+  "prompt_zh": "主题色：薄荷绿（Mint Green）。",
+  "prompt_en": "Theme color: Mint Green.",
+  "hex": "#88C6A9",
+  "rgb": [
+   136,
+   198,
+   169
+  ],
+  "hsl": [
+   152,
+   35,
+   65
+  ],
+  "ramp": [
+   "#DFECE6",
+   "#ABCEBE",
+   "#88C6A9",
+   "#58AF86",
+   "#3E8162"
+  ],
+  "text_on": "#141414"
+ },
+ {
+  "id": "C-10",
+  "sheet": 2,
+  "category": "green",
+  "category_zh": "清新绿系",
+  "category_en": "Fresh Green",
+  "name_zh": "鼠尾草绿",
+  "name_en": "Sage Green",
+  "quote_zh": "柔和的力量 让生活回归本真",
+  "quote_en": "A KINDER HOME",
+  "image": "../../../images/colors/C-10.webp",
+  "sheet_image": "../../../images/colors/sheet_02.webp",
+  "prompt_zh": "主题色：鼠尾草绿（Sage Green）。",
+  "prompt_en": "Theme color: Sage Green.",
+  "hex": "#7F8B68",
+  "rgb": [
+   127,
+   139,
+   104
+  ],
+  "hsl": [
+   81,
+   14,
+   48
+  ],
+  "ramp": [
+   "#E6E8E3",
+   "#BFC4B6",
+   "#7F8B68",
+   "#5A6249",
+   "#34392B"
+  ],
+  "text_on": "#FFFFFF"
+ },
+ {
+  "id": "C-11",
+  "sheet": 2,
+  "category": "green",
+  "category_zh": "清新绿系",
+  "category_en": "Fresh Green",
+  "name_zh": "祖母绿",
+  "name_en": "Emerald Green",
+  "quote_zh": "深邃而珍贵 映照出更好的自己",
+  "quote_en": "A MORE RADIANT YOU",
+  "image": "../../../images/colors/C-11.webp",
+  "sheet_image": "../../../images/colors/sheet_02.webp",
+  "prompt_zh": "主题色：祖母绿（Emerald Green）。",
+  "prompt_en": "Theme color: Emerald Green.",
+  "hex": "#02806C",
+  "rgb": [
+   2,
+   128,
+   108
+  ],
+  "hsl": [
+   170,
+   97,
+   25
+  ],
+  "ramp": [
+   "#D3F8F2",
+   "#8DEDDE",
+   "#02806C",
+   "#013C33",
+   "#001E19"
+  ],
+  "text_on": "#FFFFFF"
+ },
+ {
+  "id": "C-12",
+  "sheet": 2,
+  "category": "green",
+  "category_zh": "清新绿系",
+  "category_en": "Fresh Green",
+  "name_zh": "橄榄绿",
+  "name_en": "Olive Green",
+  "quote_zh": "来自地中海的风 让生活更从容",
+  "quote_en": "A RICHER LIFE",
+  "image": "../../../images/colors/C-12.webp",
+  "sheet_image": "../../../images/colors/sheet_02.webp",
+  "prompt_zh": "主题色：橄榄绿（Olive Green）。",
+  "prompt_en": "Theme color: Olive Green.",
+  "hex": "#929752",
+  "rgb": [
+   146,
+   151,
+   82
+  ],
+  "hsl": [
+   64,
+   30,
+   46
+  ],
+  "ramp": [
+   "#EAEBE0",
+   "#C9CBAE",
+   "#929752",
+   "#656939",
+   "#393A20"
+  ],
+  "text_on": "#141414"
+ },
+ {
+  "id": "C-13",
+  "sheet": 3,
+  "category": "red",
+  "category_zh": "古典红绿",
+  "category_en": "Classic Red & Vintage",
+  "name_zh": "维罗纳绿",
+  "name_en": "Veronese Green",
+  "quote_zh": "古典的优雅 穿越时光而来",
+  "quote_en": "A MORE TIMELESS YOU",
+  "image": "../../../images/colors/C-13.webp",
+  "sheet_image": "../../../images/colors/sheet_03.webp",
+  "prompt_zh": "主题色：维罗纳绿（Veronese Green）。",
+  "prompt_en": "Theme color: Veronese Green.",
+  "hex": "#44634F",
+  "rgb": [
+   68,
+   99,
+   79
+  ],
+  "hsl": [
+   141,
+   19,
+   33
+  ],
+  "ramp": [
+   "#E2E9E4",
+   "#B3C6BA",
+   "#44634F",
+   "#27392D",
+   "#0C120E"
+  ],
+  "text_on": "#FFFFFF"
+ },
+ {
+  "id": "C-14",
+  "sheet": 3,
+  "category": "red",
+  "category_zh": "古典红绿",
+  "category_en": "Classic Red & Vintage",
+  "name_zh": "森林绿",
+  "name_en": "Forest Green",
+  "quote_zh": "林间的宁静 让心灵回归自然",
+  "quote_en": "A QUIETER WORLD",
+  "image": "../../../images/colors/C-14.webp",
+  "sheet_image": "../../../images/colors/sheet_03.webp",
+  "prompt_zh": "主题色：森林绿（Forest Green）。",
+  "prompt_en": "Theme color: Forest Green.",
+  "hex": "#348C69",
+  "rgb": [
+   52,
+   140,
+   105
+  ],
+  "hsl": [
+   156,
+   46,
+   38
+  ],
+  "ramp": [
+   "#DDEEE7",
+   "#A6D3C1",
+   "#348C69",
+   "#215842",
+   "#0D241B"
+  ],
+  "text_on": "#FFFFFF"
+ },
+ {
+  "id": "C-15",
+  "sheet": 3,
+  "category": "red",
+  "category_zh": "古典红绿",
+  "category_en": "Classic Red & Vintage",
+  "name_zh": "朱砂红",
+  "name_en": "Cinnabar Red",
+  "quote_zh": "东方的温度 点亮生活的诗意",
+  "quote_en": "A WARMER TOMORROW",
+  "image": "../../../images/colors/C-15.webp",
+  "sheet_image": "../../../images/colors/sheet_03.webp",
+  "prompt_zh": "主题色：朱砂红（Cinnabar Red）。",
+  "prompt_en": "Theme color: Cinnabar Red.",
+  "hex": "#AB251B",
+  "rgb": [
+   171,
+   37,
+   27
+  ],
+  "hsl": [
+   4,
+   73,
+   39
+  ],
+  "ramp": [
+   "#F3DAD8",
+   "#E19E99",
+   "#AB251B",
+   "#6D1811",
+   "#300A08"
+  ],
+  "text_on": "#FFFFFF"
+ },
+ {
+  "id": "C-16",
+  "sheet": 3,
+  "category": "red",
+  "category_zh": "古典红绿",
+  "category_en": "Classic Red & Vintage",
+  "name_zh": "中国红",
+  "name_en": "Chinese Red",
+  "quote_zh": "喜悦的色彩 连接每一个团圆",
+  "quote_en": "A BRIGHTER TOGETHER",
+  "image": "../../../images/colors/C-16.webp",
+  "sheet_image": "../../../images/colors/sheet_03.webp",
+  "prompt_zh": "主题色：中国红（Chinese Red）。",
+  "prompt_en": "Theme color: Chinese Red.",
+  "hex": "#C21C17",
+  "rgb": [
+   194,
+   28,
+   23
+  ],
+  "hsl": [
+   2,
+   79,
+   43
+  ],
+  "ramp": [
+   "#F5D7D6",
+   "#E49896",
+   "#C21C17",
+   "#82130F",
+   "#420A08"
+  ],
+  "text_on": "#FFFFFF"
+ },
+ {
+  "id": "C-17",
+  "sheet": 3,
+  "category": "red",
+  "category_zh": "古典红绿",
+  "category_en": "Classic Red & Vintage",
+  "name_zh": "勃艮第红",
+  "name_en": "Burgundy",
+  "quote_zh": "醇厚的时光 沉淀生活的品味",
+  "quote_en": "A RICHER LIFE",
+  "image": "../../../images/colors/C-17.webp",
+  "sheet_image": "../../../images/colors/sheet_03.webp",
+  "prompt_zh": "主题色：勃艮第红（Burgundy）。",
+  "prompt_en": "Theme color: Burgundy.",
+  "hex": "#711422",
+  "rgb": [
+   113,
+   20,
+   34
+  ],
+  "hsl": [
+   351,
+   70,
+   26
+  ],
+  "ramp": [
+   "#F3D8DC",
+   "#DF9AA4",
+   "#711422",
+   "#340910",
+   "#1A0508"
+  ],
+  "text_on": "#FFFFFF"
+ },
+ {
+  "id": "C-18",
+  "sheet": 3,
+  "category": "red",
+  "category_zh": "古典红绿",
+  "category_en": "Classic Red & Vintage",
+  "name_zh": "庞贝红",
+  "name_en": "Pompeian Red",
+  "quote_zh": "历史的回响 赋予当下新的力量",
+  "quote_en": "A STRONGER TOMORROW",
+  "image": "../../../images/colors/C-18.webp",
+  "sheet_image": "../../../images/colors/sheet_03.webp",
+  "prompt_zh": "主题色：庞贝红（Pompeian Red）。",
+  "prompt_en": "Theme color: Pompeian Red.",
+  "hex": "#B53022",
+  "rgb": [
+   181,
+   48,
+   34
+  ],
+  "hsl": [
+   6,
+   68,
+   42
+  ],
+  "ramp": [
+   "#F3DBD8",
+   "#DFA19B",
+   "#B53022",
+   "#792017",
+   "#3D100B"
+  ],
+  "text_on": "#FFFFFF"
+ },
+ {
+  "id": "C-19",
+  "sheet": 4,
+  "category": "purple",
+  "category_zh": "浪漫粉紫",
+  "category_en": "Romantic Pink & Purple",
+  "name_zh": "玫瑰红",
+  "name_en": "Rose Red",
+  "quote_zh": "热烈的浪漫 永不凋零",
+  "quote_en": "A BRIGHTER HEART",
+  "image": "../../../images/colors/C-19.webp",
+  "sheet_image": "../../../images/colors/sheet_04.webp",
+  "prompt_zh": "主题色：玫瑰红（Rose Red）。",
+  "prompt_en": "Theme color: Rose Red.",
+  "hex": "#A90F32",
+  "rgb": [
+   169,
+   15,
+   50
+  ],
+  "hsl": [
+   346,
+   84,
+   36
+  ],
+  "ramp": [
+   "#F6D5DD",
+   "#E693A6",
+   "#A90F32",
+   "#67091F",
+   "#26030B"
+  ],
+  "text_on": "#FFFFFF"
+ },
+ {
+  "id": "C-20",
+  "sheet": 4,
+  "category": "purple",
+  "category_zh": "浪漫粉紫",
+  "category_en": "Romantic Pink & Purple",
+  "name_zh": "洋红",
+  "name_en": "Magenta",
+  "quote_zh": "自信的姿态 走向更大的世界",
+  "quote_en": "A BOLDER YOU",
+  "image": "../../../images/colors/C-20.webp",
+  "sheet_image": "../../../images/colors/sheet_04.webp",
+  "prompt_zh": "主题色：洋红（Magenta）。",
+  "prompt_en": "Theme color: Magenta.",
+  "hex": "#C80052",
+  "rgb": [
+   200,
+   0,
+   82
+  ],
+  "hsl": [
+   335,
+   100,
+   39
+  ],
+  "ramp": [
+   "#F9D2E2",
+   "#EE8BB4",
+   "#C80052",
+   "#810035",
+   "#390017"
+  ],
+  "text_on": "#FFFFFF"
+ },
+ {
+  "id": "C-21",
+  "sheet": 4,
+  "category": "purple",
+  "category_zh": "浪漫粉紫",
+  "category_en": "Romantic Pink & Purple",
+  "name_zh": "珊瑚粉",
+  "name_en": "Coral Pink",
+  "quote_zh": "海风的温柔 治愈所有疲惫",
+  "quote_en": "A WARMER LIFE",
+  "image": "../../../images/colors/C-21.webp",
+  "sheet_image": "../../../images/colors/sheet_04.webp",
+  "prompt_zh": "主题色：珊瑚粉（Coral Pink）。",
+  "prompt_en": "Theme color: Coral Pink.",
+  "hex": "#E49E99",
+  "rgb": [
+   228,
+   158,
+   153
+  ],
+  "hsl": [
+   4,
+   58,
+   75
+  ],
+  "ramp": [
+   "#F1DCDA",
+   "#E39B96",
+   "#E49E99",
+   "#D56861",
+   "#BC3B32"
+  ],
+  "text_on": "#141414"
+ },
+ {
+  "id": "C-22",
+  "sheet": 4,
+  "category": "purple",
+  "category_zh": "浪漫粉紫",
+  "category_en": "Romantic Pink & Purple",
+  "name_zh": "灰粉",
+  "name_en": "Dusty Rose",
+  "quote_zh": "温柔的力量 让日常更美好",
+  "quote_en": "A SOFTER TOMORROW",
+  "image": "../../../images/colors/C-22.webp",
+  "sheet_image": "../../../images/colors/sheet_04.webp",
+  "prompt_zh": "主题色：灰粉（Dusty Rose）。",
+  "prompt_en": "Theme color: Dusty Rose.",
+  "hex": "#C38491",
+  "rgb": [
+   195,
+   132,
+   145
+  ],
+  "hsl": [
+   348,
+   34,
+   64
+  ],
+  "ramp": [
+   "#ECDFE2",
+   "#CEACB3",
+   "#C38491",
+   "#AC5466",
+   "#7C3C49"
+  ],
+  "text_on": "#141414"
+ },
+ {
+  "id": "C-23",
+  "sheet": 4,
+  "category": "purple",
+  "category_zh": "浪漫粉紫",
+  "category_en": "Romantic Pink & Purple",
+  "name_zh": "薰衣草紫",
+  "name_en": "Lavender",
+  "quote_zh": "浪漫的宁静 让心灵自由呼吸",
+  "quote_en": "A CALMER TOMORROW",
+  "image": "../../../images/colors/C-23.webp",
+  "sheet_image": "../../../images/colors/sheet_04.webp",
+  "prompt_zh": "主题色：薰衣草紫（Lavender）。",
+  "prompt_en": "Theme color: Lavender.",
+  "hex": "#917BBB",
+  "rgb": [
+   145,
+   123,
+   187
+  ],
+  "hsl": [
+   261,
+   32,
+   61
+  ],
+  "ramp": [
+   "#E4DFEC",
+   "#B8ADCD",
+   "#917BBB",
+   "#6B519D",
+   "#4B396E"
+  ],
+  "text_on": "#FFFFFF"
+ },
+ {
+  "id": "C-24",
+  "sheet": 4,
+  "category": "purple",
+  "category_zh": "浪漫粉紫",
+  "category_en": "Romantic Pink & Purple",
+  "name_zh": "帝王紫",
+  "name_en": "Imperial Purple",
+  "quote_zh": "高贵的气度 成就非凡的自己",
+  "quote_en": "A GREATER SELF",
+  "image": "../../../images/colors/C-24.webp",
+  "sheet_image": "../../../images/colors/sheet_04.webp",
+  "prompt_zh": "主题色：帝王紫（Imperial Purple）。",
+  "prompt_en": "Theme color: Imperial Purple.",
+  "hex": "#5A1292",
+  "rgb": [
+   90,
+   18,
+   146
+  ],
+  "hsl": [
+   274,
+   78,
+   32
+  ],
+  "ramp": [
+   "#E7D7F4",
+   "#C296E4",
+   "#5A1292",
+   "#330A52",
+   "#11031B"
+  ],
+  "text_on": "#FFFFFF"
+ },
+ {
+  "id": "C-25",
+  "sheet": 5,
+  "category": "warm",
+  "category_zh": "暖阳大地",
+  "category_en": "Warm Sun & Earth",
+  "name_zh": "爱马仕橙",
+  "name_en": "Hermès Orange",
+  "quote_zh": "优雅的热爱 成就更好的自己",
+  "quote_en": "A RICHER LIFE",
+  "image": "../../../images/colors/C-25.webp",
+  "sheet_image": "../../../images/colors/sheet_05.webp",
+  "prompt_zh": "主题色：爱马仕橙（Hermès Orange）。",
+  "prompt_en": "Theme color: Hermès Orange.",
+  "hex": "#EF4800",
+  "rgb": [
+   239,
+   72,
+   0
+  ],
+  "hsl": [
+   18,
+   100,
+   47
+  ],
+  "ramp": [
+   "#F9DED2",
+   "#EEA98B",
+   "#EF4800",
+   "#A83200",
+   "#601D00"
+  ],
+  "text_on": "#FFFFFF"
+ },
+ {
+  "id": "C-26",
+  "sheet": 5,
+  "category": "warm",
+  "category_zh": "暖阳大地",
+  "category_en": "Warm Sun & Earth",
+  "name_zh": "柿子橙",
+  "name_en": "Persimmon Orange",
+  "quote_zh": "温暖的时光 总是带来好心情",
+  "quote_en": "A WARMER SEASON",
+  "image": "../../../images/colors/C-26.webp",
+  "sheet_image": "../../../images/colors/sheet_05.webp",
+  "prompt_zh": "主题色：柿子橙（Persimmon Orange）。",
+  "prompt_en": "Theme color: Persimmon Orange.",
+  "hex": "#F2490B",
+  "rgb": [
+   242,
+   73,
+   11
+  ],
+  "hsl": [
+   16,
+   91,
+   50
+  ],
+  "ramp": [
+   "#F7DDD4",
+   "#EAA88F",
+   "#F2490B",
+   "#AE3408",
+   "#692005"
+  ],
+  "text_on": "#FFFFFF"
+ },
+ {
+  "id": "C-27",
+  "sheet": 5,
+  "category": "warm",
+  "category_zh": "暖阳大地",
+  "category_en": "Warm Sun & Earth",
+  "name_zh": "那不勒斯黄",
+  "name_en": "Naples Yellow",
+  "quote_zh": "柔和的光线 让平凡的日子也变得美好",
+  "quote_en": "A KINDER MORNING",
+  "image": "../../../images/colors/C-27.webp",
+  "sheet_image": "../../../images/colors/sheet_05.webp",
+  "prompt_zh": "主题色：那不勒斯黄（Naples Yellow）。",
+  "prompt_en": "Theme color: Naples Yellow.",
+  "hex": "#DEB26C",
+  "rgb": [
+   222,
+   178,
+   108
+  ],
+  "hsl": [
+   37,
+   63,
+   65
+  ],
+  "ramp": [
+   "#F2E8D9",
+   "#DCC49D",
+   "#DEB26C",
+   "#D19332",
+   "#996B22"
+  ],
+  "text_on": "#141414"
+ },
+ {
+  "id": "C-28",
+  "sheet": 5,
+  "category": "warm",
+  "category_zh": "暖阳大地",
+  "category_en": "Warm Sun & Earth",
+  "name_zh": "芥末黄",
+  "name_en": "Mustard Yellow",
+  "quote_zh": "复古的格调 让生活更有质感",
+  "quote_en": "A BRIGHTER YOU",
+  "image": "../../../images/colors/C-28.webp",
+  "sheet_image": "../../../images/colors/sheet_05.webp",
+  "prompt_zh": "主题色：芥末黄（Mustard Yellow）。",
+  "prompt_en": "Theme color: Mustard Yellow.",
+  "hex": "#F4A11D",
+  "rgb": [
+   244,
+   161,
+   29
+  ],
+  "hsl": [
+   37,
+   91,
+   54
+  ],
+  "ramp": [
+   "#F7E9D4",
+   "#EAC790",
+   "#F4A11D",
+   "#C07A09",
+   "#7C4F06"
+  ],
+  "text_on": "#141414"
+ },
+ {
+  "id": "C-29",
+  "sheet": 5,
+  "category": "warm",
+  "category_zh": "暖阳大地",
+  "category_en": "Warm Sun & Earth",
+  "name_zh": "赭石",
+  "name_en": "Ochre",
+  "quote_zh": "大地的沉静 孕育永恒的美",
+  "quote_en": "A DEEPER SELF",
+  "image": "../../../images/colors/C-29.webp",
+  "sheet_image": "../../../images/colors/sheet_05.webp",
+  "prompt_zh": "主题色：赭石（Ochre）。",
+  "prompt_en": "Theme color: Ochre.",
+  "hex": "#984014",
+  "rgb": [
+   152,
+   64,
+   20
+  ],
+  "hsl": [
+   20,
+   77,
+   34
+  ],
+  "ramp": [
+   "#F4E1D7",
+   "#E3B097",
+   "#984014",
+   "#59250C",
+   "#1B0B04"
+  ],
+  "text_on": "#FFFFFF"
+ },
+ {
+  "id": "C-30",
+  "sheet": 5,
+  "category": "warm",
+  "category_zh": "暖阳大地",
+  "category_en": "Warm Sun & Earth",
+  "name_zh": "象牙白",
+  "name_en": "Ivory",
+  "quote_zh": "纯粹而柔软 让心回归宁静",
+  "quote_en": "A PURER BEAUTY",
+  "image": "../../../images/colors/C-30.webp",
+  "sheet_image": "../../../images/colors/sheet_05.webp",
+  "prompt_zh": "主题色：象牙白（Ivory）。",
+  "prompt_en": "Theme color: Ivory.",
+  "hex": "#DFD5C8",
+  "rgb": [
+   223,
+   213,
+   200
+  ],
+  "hsl": [
+   34,
+   26,
+   83
+  ],
+  "ramp": [
+   "#EBE6E0",
+   "#CEBFAB",
+   "#DFD5C8",
+   "#C5B39B",
+   "#AA906E"
+  ],
+  "text_on": "#141414"
+ },
+ {
+  "id": "C-31",
+  "sheet": 6,
+  "category": "neutral",
+  "category_zh": "中性色系",
+  "category_en": "Classic Neutral Tones",
+  "name_zh": "佩恩灰",
+  "name_en": "Payne's Grey",
+  "quote_zh": "冷静而深邃 沉淀思绪",
+  "quote_en": "A CALMER MIND",
+  "image": "../../../images/colors/C-31.webp",
+  "sheet_image": "../../../images/colors/sheet_06.webp",
+  "prompt_zh": "主题色：佩恩灰（Payne's Grey）。",
+  "prompt_en": "Theme color: Payne's Grey.",
+  "hex": "#3A4857",
+  "rgb": [
+   58,
+   72,
+   87
+  ],
+  "hsl": [
+   211,
+   20,
+   28
+  ],
+  "ramp": [
+   "#E2E5E9",
+   "#B3BCC7",
+   "#3A4857",
+   "#1D252C",
+   "#0C0F12"
+  ],
+  "text_on": "#FFFFFF"
+ },
+ {
+  "id": "C-32",
+  "sheet": 6,
+  "category": "neutral",
+  "category_zh": "中性色系",
+  "category_en": "Classic Neutral Tones",
+  "name_zh": "炭黑",
+  "name_en": "Charcoal Black",
+  "quote_zh": "克制而有力 现代而坚定",
+  "quote_en": "A STRONGER SELF",
+  "image": "../../../images/colors/C-32.webp",
+  "sheet_image": "../../../images/colors/sheet_06.webp",
+  "prompt_zh": "主题色：炭黑（Charcoal Black）。",
+  "prompt_en": "Theme color: Charcoal Black.",
+  "hex": "#51483F",
+  "rgb": [
+   81,
+   72,
+   63
+  ],
+  "hsl": [
+   30,
+   12,
+   28
+  ],
+  "ramp": [
+   "#E8E6E3",
+   "#C3BDB6",
+   "#51483F",
+   "#292420",
+   "#110F0D"
+  ],
+  "text_on": "#FFFFFF"
+ },
+ {
+  "id": "C-33",
+  "sheet": 6,
+  "category": "neutral",
+  "category_zh": "中性色系",
+  "category_en": "Classic Neutral Tones",
+  "name_zh": "暖灰",
+  "name_en": "Warm Grey",
+  "quote_zh": "温和而耐看 让生活松弛下来",
+  "quote_en": "A KINDER HOME",
+  "image": "../../../images/colors/C-33.webp",
+  "sheet_image": "../../../images/colors/sheet_06.webp",
+  "prompt_zh": "主题色：暖灰（Warm Grey）。",
+  "prompt_en": "Theme color: Warm Grey.",
+  "hex": "#8E7E6F",
+  "rgb": [
+   142,
+   126,
+   111
+  ],
+  "hsl": [
+   29,
+   12,
+   50
+  ],
+  "ramp": [
+   "#E8E5E3",
+   "#C3BDB7",
+   "#8E7E6F",
+   "#665A50",
+   "#3E3730"
+  ],
+  "text_on": "#FFFFFF"
+ },
+ {
+  "id": "C-34",
+  "sheet": 6,
+  "category": "neutral",
+  "category_zh": "中性色系",
+  "category_en": "Classic Neutral Tones",
+  "name_zh": "奶油白",
+  "name_en": "Cream White",
+  "quote_zh": "轻柔而纯净 留下呼吸感",
+  "quote_en": "A PURER BEAUTY",
+  "image": "../../../images/colors/C-34.webp",
+  "sheet_image": "../../../images/colors/sheet_06.webp",
+  "prompt_zh": "主题色：奶油白（Cream White）。",
+  "prompt_en": "Theme color: Cream White.",
+  "hex": "#DED3C5",
+  "rgb": [
+   222,
+   211,
+   197
+  ],
+  "hsl": [
+   34,
+   27,
+   82
+  ],
+  "ramp": [
+   "#EBE6E0",
+   "#CFBFAA",
+   "#DED3C5",
+   "#C4B097",
+   "#AA8E6A"
+  ],
+  "text_on": "#141414"
+ },
+ {
+  "id": "C-35",
+  "sheet": 6,
+  "category": "neutral",
+  "category_zh": "中性色系",
+  "category_en": "Classic Neutral Tones",
+  "name_zh": "石板灰",
+  "name_en": "Slate Gray",
+  "quote_zh": "理性而利落 充满建筑感",
+  "quote_en": "A CLEARER VISION",
+  "image": "../../../images/colors/C-35.webp",
+  "sheet_image": "../../../images/colors/sheet_06.webp",
+  "prompt_zh": "主题色：石板灰（Slate Gray）。",
+  "prompt_en": "Theme color: Slate Gray.",
+  "hex": "#626260",
+  "rgb": [
+   98,
+   98,
+   96
+  ],
+  "hsl": [
+   60,
+   1,
+   38
+  ],
+  "ramp": [
+   "#E6E6E5",
+   "#BDBDBC",
+   "#626260",
+   "#3E3E3D",
+   "#1A1A19"
+  ],
+  "text_on": "#FFFFFF"
+ },
+ {
+  "id": "C-36",
+  "sheet": 6,
+  "category": "neutral",
+  "category_zh": "中性色系",
+  "category_en": "Classic Neutral Tones",
+  "name_zh": "米驼色",
+  "name_en": "Taupe",
+  "quote_zh": "自然而高级 温柔又克制",
+  "quote_en": "A SOFTER LIFE",
+  "image": "../../../images/colors/C-36.webp",
+  "sheet_image": "../../../images/colors/sheet_06.webp",
+  "prompt_zh": "主题色：米驼色（Taupe）。",
+  "prompt_en": "Theme color: Taupe.",
+  "hex": "#89725A",
+  "rgb": [
+   137,
+   114,
+   90
+  ],
+  "hsl": [
+   31,
+   21,
+   45
+  ],
+  "ramp": [
+   "#E9E6E2",
+   "#C7BDB2",
+   "#89725A",
+   "#5E4E3E",
+   "#332A21"
+  ],
+  "text_on": "#FFFFFF"
+ }
+]

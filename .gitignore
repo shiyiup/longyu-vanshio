@@ -1,0 +1,17 @@
+# 浏览器调试 profile：含 Cookies / Login Data / Local State，绝不可上传
+.tmp/
+
+# 原始素材（站点运行不依赖）
+source/
+
+# 本地工作记录与发布标记
+.workbuddy/
+.wbapp_*.genie
+
+# 飞书抓取原文与中间备份（内部数据）
+data/_lark_doc.json
+data/_lark_dataset.before_*.js
+
+# Python 缓存
+__pycache__/
+*.pyc
