@@ -1,6 +1,11 @@
 (() => {
   const D = window.__VL__;
   const $ = (s) => document.querySelector(s);
+  if (!D || !D.styles || !D.layouts || !D.colors || !D.tones) {
+    const box = $('.content') || document.body;
+    box.insertAdjacentHTML('afterbegin', '<p class="empty">数据加载失败，请刷新页面重试。</p>');
+    return;
+  }
   const THEME = '【在此替换为你的画面主题】';
 
   const LAYOUT_CAT = {
@@ -62,44 +67,45 @@
   ];
 
   /* ---------- 卡片 ---------- */
+  // 卡片用 div[role=button]：内部还要放收藏星标（真 button），button 嵌套 button 是无效 HTML
   function styleCard(s) {
-    return `<button class="card" data-id="${esc(s.id)}" title="查看风格详情">
+    return `<div class="card" role="button" tabindex="0" data-id="${esc(s.id)}" title="查看风格详情">
       <span class="thumb-wrap">
-        <img class="thumb" src="${s.img.thumb}" alt="${esc(s.name)}" loading="lazy" decoding="async">
+        <img class="thumb" src="${esc(s.img.thumb)}" alt="${esc(s.name)}" loading="lazy" decoding="async">
         ${s.review ? '<span class="flag" title="标签待复核"></span>' : ''}
       </span>
       <span class="meta"><span class="id">${esc(s.id)}</span>
         <span class="nm">${esc(s.name || s.ref)}</span>
         <span class="rf">${esc([].concat(s.tags.line, s.tags.medium).slice(0, 2).join(' · '))}</span>
-      </span></button>`;
+      </span></div>`;
   }
   function layoutCard(l) {
-    return `<button class="card card-wide" data-id="${esc(l.id)}" title="查看图型模板">
+    return `<div class="card card-wide" role="button" tabindex="0" data-id="${esc(l.id)}" title="查看图型模板">
       <span class="thumb-wrap tall">
-        <img class="thumb" src="${l.img.thumb}" alt="${esc(l.name)}" loading="lazy" decoding="async">
+        <img class="thumb" src="${esc(l.img.thumb)}" alt="${esc(l.name)}" loading="lazy" decoding="async">
       </span>
       <span class="meta"><span class="id">${esc(l.id)} · ${esc(LAYOUT_CAT[l.cat] || l.cat)}</span>
         <span class="nm">${esc(l.name)}</span>
         <span class="rf">${esc((l.keywords || []).slice(0, 3).join(' · '))}</span>
-      </span></button>`;
+      </span></div>`;
   }
   function colorCard(c) {
-    return `<button class="card color-card" data-id="${esc(c.id)}" title="查看色值与提示词">
+    return `<div class="card color-card" role="button" tabindex="0" data-id="${esc(c.id)}" title="查看色值与提示词">
       <span class="swatch" style="background:${esc(c.hex)};color:${esc(c.textOn)}">
         <span class="swatch-name">${esc(c.nameZh)}</span>
         <span class="mono swatch-hex">${esc(c.hex)}</span>
       </span>
       <span class="ramp">${c.ramp.map(h => `<i style="background:${esc(h)}"></i>`).join('')}</span>
       <span class="meta"><span class="id">${esc(c.id)} · ${esc(c.catZh)}</span>
-        <span class="nm">${esc(c.nameEn)}</span></span></button>`;
+        <span class="nm">${esc(c.nameEn)}</span></span></div>`;
   }
   function toneCard(t) {
-    return `<button class="card card-wide" data-id="${esc(t.id)}" title="查看影调">
+    return `<div class="card card-wide" role="button" tabindex="0" data-id="${esc(t.id)}" title="查看影调">
       <span class="thumb-wrap wide">
-        <img class="thumb" src="${t.img}" alt="${esc(t.nameZh)}" loading="lazy" decoding="async">
+        <img class="thumb" src="${esc(t.img)}" alt="${esc(t.nameZh)}" loading="lazy" decoding="async">
       </span>
       <span class="meta"><span class="id">${esc(t.id)} · ${esc(t.catZh)}</span>
-        <span class="nm">${esc(t.nameZh)} <small>${esc(t.nameEn)}</small></span></span></button>`;
+        <span class="nm">${esc(t.nameZh)} <small>${esc(t.nameEn)}</small></span></span></div>`;
   }
 
   function block(id, label, count, cards) {
@@ -173,7 +179,7 @@
     navLocked = true;
     clearTimeout(navUnlockTimer);
     navUnlockTimer = setTimeout(() => { navLocked = false; }, 1800);
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    el.scrollIntoView({ behavior: smooth(), block: 'start' });
   });
 
   const content = $('#content');
@@ -273,36 +279,49 @@
     const ta = document.createElement('textarea');
     ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
     document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); done(); } catch (e) { alert('复制失败，请手动选择文本'); }
+    try { document.execCommand('copy'); done(); } catch (e) { if (window.__VANSHIO_TOAST__) window.__VANSHIO_TOAST__('复制失败，请手动选择文本'); }
     ta.remove();
   }
 
-  function open(x) {
+  let lastTrigger = null;
+  function setInert(on) {
+    ['.shell', '.site-head', '.fav-fab', '.to-top'].forEach(sel => { const el = $(sel); if (el) el.inert = on; });
+  }
+  function trapTab(e, drawer) {
+    const f = [...drawer.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')]
+      .filter(el => !el.disabled && el.offsetParent !== null);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+
+  function open(x, trigger) {
     let hero = '', head = '', extra = '';
     if (x._type === 'style') {
       const order = ['line', 'medium', 'palette', 'density', 'figure', 'mood', 'use'];
-      hero = `<img class="hero" src="${x.img.card}" alt="${esc(x.name)}">`;
+      hero = `<img class="hero" src="${esc(x.img.card)}" alt="${esc(x.name)}">`;
       head = `<div class="d-id">${esc(x.id)} · ${esc(D.groups.find(g => g.id === x.group)?.zh || '')} · 风格画廊</div>
-        <h2 class="d-name">${esc(x.name || '未命名风格')}</h2>
+        <h2 class="d-name" id="dName">${esc(x.name || '未命名风格')}</h2>
         <div class="d-ref">参考来源：${esc(x.ref)}</div>
         <div class="tags">${order.flatMap(k => [].concat(x.tags[k] || []).map(v => `<span class="tag">${esc(v)}</span>`)).join('')}</div>`;
       extra = `<div class="sect"><h3>风格原文</h3><p class="raw">${esc(x.traits || '（原库未提供描述，建议直接参考图片与作者）')}</p>
         ${x.negative.length ? `<p class="neg">已剔除的负向句：${esc(x.negative.join('；'))}</p>` : ''}</div>`;
     } else if (x._type === 'layout') {
-      hero = `<img class="hero" src="${x.img.card}" alt="${esc(x.name)}">`;
+      hero = `<img class="hero" src="${esc(x.img.card)}" alt="${esc(x.name)}">`;
       head = `<div class="d-id">${esc(x.id)} · ${esc(LAYOUT_CAT[x.cat] || x.cat)} · 图形画廊</div>
-        <h2 class="d-name">${esc(x.name)}</h2><div class="d-ref">${esc(x.nameEn)}</div>
+        <h2 class="d-name" id="dName">${esc(x.name)}</h2><div class="d-ref">${esc(x.nameEn)}</div>
         <div class="tags">${(x.keywords || []).map(v => `<span class="tag">${esc(v)}</span>`).join('')}</div>`;
     } else if (x._type === 'color') {
       head = `<div class="d-id">${esc(x.id)} · ${esc(x.catZh)} · 色彩画廊</div>
-        <h2 class="d-name">${esc(x.nameZh)}</h2><div class="d-ref">${esc(x.nameEn)} · ${esc(x.quoteZh)} · ${esc(x.quoteEn)}</div>
+        <h2 class="d-name" id="dName">${esc(x.nameZh)}</h2><div class="d-ref">${esc(x.nameEn)} · ${esc(x.quoteZh)} · ${esc(x.quoteEn)}</div>
         <div class="big-swatch" style="background:${esc(x.hex)};color:${esc(x.textOn)}">${esc(x.hex)}</div>
         <div class="ramp big">${x.ramp.map(h => `<i style="background:${esc(h)}" title="${esc(h)}"></i>`).join('')}</div>`;
       extra = `<div class="sect"><h3>色值</h3><p class="raw mono">HEX ${esc(x.hex)} · HSL ${esc(x.hsl.join(' / '))}<br>阶调 ${esc(x.ramp.join(' → '))}</p></div>`;
     } else {
-      hero = `<img class="hero" src="${x.img}" alt="${esc(x.nameZh)}">`;
+      hero = `<img class="hero" src="${esc(x.img)}" alt="${esc(x.nameZh)}">`;
       head = `<div class="d-id">${esc(x.id)} · ${esc(x.catZh)} · 影调画廊</div>
-        <h2 class="d-name">${esc(x.nameZh)}</h2><div class="d-ref">${esc(x.nameEn)}</div>`;
+        <h2 class="d-name" id="dName">${esc(x.nameZh)}</h2><div class="d-ref">${esc(x.nameEn)}</div>`;
       extra = `<div class="sect"><h3>影调说明</h3><p class="raw">${esc(x.descZh)}<br><span class="dim">${esc(x.descEn)}</span></p></div>`;
     }
 
@@ -314,30 +333,52 @@
           <button class="copy" data-k="${esc(k)}">${esc(p.label)}</button></div>`).join('')}
       </div>`;
     body.querySelectorAll('.copy').forEach(btn => btn.onclick = () => copyText(ps[btn.dataset.k].text, btn));
-    $('#drawer').hidden = false;
+    const drawer = $('#drawer');
+    if (trigger) lastTrigger = trigger;
+    drawer.hidden = false;
     $('#scrim').hidden = false;
-    $('#drawer').scrollTop = 0;
+    drawer.scrollTop = 0;
+    drawer.setAttribute('aria-labelledby', 'dName');
+    setInert(true);
+    const cb = $('#close'); if (cb) cb.focus({ preventScroll: true });
     if (location.hash !== '#' + x.id) history.replaceState(null, '', '#' + x.id);
   }
   function close() {
-    $('#drawer').hidden = true;
+    const drawer = $('#drawer');
+    if (drawer.hidden) return;
+    drawer.hidden = true;
     $('#scrim').hidden = true;
-    if (location.hash) history.replaceState(null, '', location.pathname);
+    setInert(false);
+    if (lastTrigger && document.body.contains(lastTrigger)) lastTrigger.focus({ preventScroll: true });
+    lastTrigger = null;
+    // 保留 ?scroll= 等查询参数，只清掉 hash
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   }
 
+  const smooth = () => (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
   $('#content').onclick = e => {
     const card = e.target.closest('.card');
     if (card && ITEMS[card.dataset.id]) {
-      open(ITEMS[card.dataset.id]);
+      open(ITEMS[card.dataset.id], card);
       return;
     }
     const chip = e.target.closest('.copy');
     if (chip) copyText(chip.closest('.prompt').querySelector('pre').textContent, chip);
   };
+  // 卡片为 div[role=button]，补键盘激活
+  $('#content').addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const card = e.target.closest('.card');
+    if (!card || e.target.closest('.fav-star') || !ITEMS[card.dataset.id]) return;
+    e.preventDefault();
+    open(ITEMS[card.dataset.id], card);
+  });
   $('#close').onclick = close;
   $('#scrim').onclick = close;
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') close();
+    const drawer = $('#drawer');
+    if (e.key === 'Escape' && !drawer.hidden) { close(); return; }
+    if (e.key === 'Tab' && !drawer.hidden) { trapTab(e, drawer); return; }
     if (e.key === '/' && document.activeElement !== $('#q')) { e.preventDefault(); $('#q').focus(); }
   });
 
@@ -347,8 +388,8 @@
     const x = ITEMS[id];
     if (!x) return false;
     applyFilter();
-    open(x);
     const card = [...document.querySelectorAll('.card')].find(c => c.dataset.id === x.id);
+    open(x, card);
     if (card) card.scrollIntoView({ behavior: 'auto', block: 'center' });
     return true;
   }

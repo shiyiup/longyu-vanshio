@@ -13,7 +13,7 @@
   }
 
   const icon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${CAT.icon}</svg>`;
-  document.title = D.zh + ' · 万象集';
+  // 页面 <title> 已在 HTML 里静态写好（SEO 需要），这里不再覆盖
   $('.side-icon').innerHTML = icon;
   $('.side-eyebrow').textContent = 'CATEGORY ' + CAT.no;
   $('.side-name').textContent = D.zh;
@@ -32,11 +32,15 @@
       '本类目数据来自《即梦图片 2.1 模型 · 提示词手册》（飞书公开文档），词条与效果图示意均按原手册整理。';
   }
 
+  // 分组词条数预计算，避免渲染时反复 filter
+  const groupCount = {};
+  D.items.forEach(x => { groupCount[x.group] = (groupCount[x.group] || 0) + 1; });
+
   // 左侧菜单
   const nav = $('#sideNav');
   nav.innerHTML = '<div class="nav-group"><div class="nav-main static">' +
     (D.groups.length > 1 ? '细分主题' : '风格词条') + '</div><div class="nav-sub">' +
-    D.groups.map((g, i) => `<button data-nav="grp-${i}"><span class="nav-no">${String(i + 1).padStart(2, '0')}</span>${g.name}<span class="nav-count">${D.items.filter(x => x.group === g.id).length}</span></button>`).join('') +
+    D.groups.map((g, i) => `<button data-nav="grp-${i}"><span class="nav-no">${String(i + 1).padStart(2, '0')}</span>${esc(g.name)}<span class="nav-count">${groupCount[g.id] || 0}</span></button>`).join('') +
     '</div></div>';
 
   // 右侧分区
@@ -45,17 +49,27 @@
     const items = D.items.filter(x => x.group === g.id);
     return `<section class="gallery-sec" id="grp-${gi}">
       <div class="sec-head"><span class="sec-no">${String(gi + 1).padStart(2, '0')}</span>
-        <div class="sec-title"><h2>${g.name}${g.en ? ` <em>${g.en}</em>` : ''}</h2>
-          <p>${g.desc || g.en || ''} · ${items.length} 个词条</p></div></div>
+        <div class="sec-title"><h2>${esc(g.name)}${g.en ? ` <em>${esc(g.en)}</em>` : ''}</h2>
+          <p>${esc(g.desc || g.en || '')} · ${items.length} 个词条</p></div></div>
       <div class="grid">${items.map(card).join('')}</div>
     </section>`;
   }).join('');
 
+  // id → 词条索引，搜索与点击都不再线性查找
+  const BY_ID = new Map(D.items.map(i => [i.id, i]));
+  // 搜索串预计算（名称 + 编号 + 分组 + 完整提示词）
+  D.items.forEach(x => { x._ix = (x.name + ' ' + x.id + ' ' + x.group + ' ' + (x.full || '')).toLowerCase(); });
+
   function card(x) {
-    return `<button class="card" data-id="${x.id}" title="${attr(x.name)}">
-      <span class="thumb-wrap"><img class="thumb" src="${x.img}" loading="lazy" alt="${attr(x.name)}"></span>
-      <span class="meta"><span class="nm">${esc(x.name)}</span><span class="id">${x.id}</span></span>
-    </button>`;
+    return `<div class="card" role="button" tabindex="0" data-id="${attr(x.id)}" title="${attr(x.name)}">
+      <span class="thumb-wrap"><img class="thumb" src="${attr(thumbOf(x.img))}" loading="lazy" decoding="async" alt="${attr(x.name)}"></span>
+      <span class="meta"><span class="nm">${esc(x.name)}</span><span class="id">${esc(x.id)}</span></span>
+    </div>`;
+  }
+  // 缩略图档位：assets/lark/TOKEN.webp → assets/lark/thumb/TOKEN.webp（缺失时回退原图）
+  function thumbOf(img) {
+    const m = /^assets\/lark\/([^/]+)\.webp$/.exec(img || '');
+    return m ? 'assets/lark/thumb/' + m[1] + '.webp' : img;
   }
   function attr(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
   function esc(s) { return attr(s); }
@@ -121,7 +135,21 @@
     try { document.execCommand('copy'); done(); } catch (e) { alert('复制失败，请手动选择文本'); }
     ta.remove();
   }
-  function open(x) {
+  const closeBtn = $('#close');
+  let lastTrigger = null;
+  // 抽屉打开时把背景区域移出无障碍树与 Tab 序列
+  function setInert(on) {
+    ['.shell', '.site-head', '.fav-fab', '.to-top'].forEach(sel => { const el = $(sel); if (el) el.inert = on; });
+  }
+  function trapTab(e) {
+    const f = $$('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])', drawer)
+      .filter(el => !el.disabled && el.offsetParent !== null);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+  function open(x, trigger) {
     const extra = x.nameEn ? `<p class="d-ref">${esc(x.nameEn)}</p>` : '';
     const gpName = (D.groups.find(g => g.id === x.group) || {}).name || '';
     const descBlock = x.desc
@@ -129,43 +157,71 @@
     const sampleBlock = x.sample
       ? `<div class="sect"><h3>示例主体</h3><p class="raw">${esc(x.sample)}</p></div>` : '';
     const ps = promptsFor(x);
-    body.innerHTML = `<img class="hero" src="${x.img}" alt="${attr(x.name)}">
-      <div class="d-head"><div class="d-id">${x.id} · ${esc(gpName)}</div>
-        <div class="d-name">${esc(x.name)}</div>${extra}</div>
+    body.innerHTML = `<img class="hero" src="${attr(x.img)}" alt="${attr(x.name)}">
+      <div class="d-head"><div class="d-id">${esc(x.id)} · ${esc(gpName)}</div>
+        <div class="d-name" id="dName">${esc(x.name)}</div>${extra}</div>
       ${descBlock}
       <div class="sect"><h3>一键复制</h3>
         ${ps.map(p => `<div class="prompt"><pre>${esc(p.text)}</pre>
-          <button class="copy" data-k="${p.k}">${esc(p.label)}</button></div>`).join('')}
+          <button class="copy" data-k="${attr(p.k)}">${esc(p.label)}</button></div>`).join('')}
       </div>
       ${sampleBlock}`;
     body.querySelectorAll('.copy').forEach(btn => btn.onclick = () => copyText(ps.find(p => p.k === btn.dataset.k).text, btn));
+    if (trigger) lastTrigger = trigger;
     drawer.hidden = false; scrim.hidden = false; drawer.scrollTop = 0;
+    drawer.setAttribute('aria-labelledby', 'dName');
+    setInert(true);
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
     if (location.hash !== '#' + x.id) history.replaceState(null, '', '#' + x.id);
   }
   function close() {
+    if (drawer.hidden) return;
     drawer.hidden = true; scrim.hidden = true;
+    setInert(false);
+    if (lastTrigger && document.body.contains(lastTrigger)) lastTrigger.focus({ preventScroll: true });
+    lastTrigger = null;
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   }
 
   wrap.addEventListener('click', e => {
     const c = e.target.closest('.card');
-    if (c) { const x = D.items.find(i => i.id === c.dataset.id); if (x) open(x); }
+    if (c) { const x = BY_ID.get(c.dataset.id); if (x) open(x, c); }
   });
-  $('#close').onclick = close;
+  // 卡片改为 div[role=button]，补键盘激活
+  wrap.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const c = e.target.closest('.card');
+    if (!c || e.target.closest('.fav-star')) return;
+    e.preventDefault();
+    const x = BY_ID.get(c.dataset.id); if (x) open(x, c);
+  });
+  if (closeBtn) closeBtn.onclick = close;
   scrim.onclick = close;
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) close(); });
+  document.addEventListener('keydown', e => {
+    if (drawer.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'Tab') trapTab(e);
+  });
 
   // 左侧菜单点击 → 平滑滚动到分区；滚动时高亮跟随
   const content = $('#content');
   let lockUntil = 0;
   const navBtns = $$('#sideNav button[data-nav]');
   function setActive(id) { navBtns.forEach(b => b.classList.toggle('on', b.dataset.nav === id)); }
+  const smooth = () => (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
   navBtns.forEach(b => b.onclick = () => {
-    const el = document.getElementById(b.dataset.nav);
+    let el = document.getElementById(b.dataset.nav);
     if (!el) return;
+    // 目标分区被搜索过滤掉时，先清空搜索再跳转
+    if (el.hidden) {
+      const input = $('#q');
+      if (input && input.value) { input.value = ''; input.dispatchEvent(new Event('input', { bubbles: true })); }
+      el = document.getElementById(b.dataset.nav);
+      if (!el || el.hidden) return;
+    }
     lockUntil = Date.now() + 800; setActive(b.dataset.nav);
     const top = el.offsetTop - 72;
-    content.scrollTo({ top, behavior: 'smooth' });
+    content.scrollTo({ top, behavior: smooth() });
   });
   function syncActiveOnScroll() {
     if (Date.now() < lockUntil) return;
@@ -176,25 +232,34 @@
     secs.forEach(s => { if (s.getBoundingClientRect().top <= line) cur = s.id; });
     if (cur) setActive(cur);
   }
-  content.addEventListener('scroll', syncActiveOnScroll, { passive: true });
+  // scroll 事件按帧节流，避免每次滚动都强制同步布局
+  let ticking = false;
+  content.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { ticking = false; syncActiveOnScroll(); });
+  }, { passive: true });
   // 初始即高亮首个分区（桌面侧栏与移动端吸顶条/弹层都依赖它）
   requestAnimationFrame(syncActiveOnScroll);
   window.addEventListener('load', syncActiveOnScroll);
 
   // 搜索：跨全部分区，隐藏不匹配的卡片与空分区
   const q = $('#q');
+  const emptyEl = $('#empty');
   if (q) {
     q.addEventListener('input', () => {
       const kw = q.value.trim().toLowerCase();
+      let visible = 0;
       $$('.card', wrap).forEach(c => {
-        const x = D.items.find(i => i.id === c.dataset.id);
-        const hit = !kw || (x.name + x.id + x.group + x.full).toLowerCase().includes(kw);
+        const x = BY_ID.get(c.dataset.id);
+        const hit = !kw || !x || x._ix.includes(kw);
         c.hidden = !hit;
+        if (hit) visible++;
       });
       $$('.gallery-sec', wrap).forEach(sec => {
-        const any = $$('.card:not([hidden])', sec).length > 0;
-        sec.hidden = !any;
+        sec.hidden = !$$('.card:not([hidden])', sec).length;
       });
+      if (emptyEl) emptyEl.hidden = visible > 0;
     });
     document.addEventListener('keydown', e => {
       if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
@@ -205,8 +270,8 @@
   function fromHash() {
     const h = location.hash.replace('#', '');
     if (!h) return;
-    const hit = D.items.find(x => x.id.toLowerCase() === h.toLowerCase());
-    if (hit) open(hit);
+    const hit = BY_ID.get(h) || D.items.find(x => x.id.toLowerCase() === h.toLowerCase());
+    if (hit) open(hit, wrap.querySelector('.card[data-id="' + CSS.escape(hit.id) + '"]'));
   }
   const params = new URLSearchParams(location.search);
   const scrollTo = params.get('scroll');

@@ -4,6 +4,9 @@
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const CATS = window.__CATS__ || [];
+  // 类目名与搜索建议的文案都来自数据文件，统一转义后再拼 HTML
+  const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   /* ---------- 1. 大类菜单 ---------- */
   const nav = $('#headNav');
@@ -15,7 +18,7 @@
     const curFile = (location.pathname.split('/').pop() || 'index.html') || 'index.html';
 
     list.innerHTML = CATS.map(c =>
-      `<a class="head-nav-item${c.href === curFile ? ' on' : ''}" href="${c.href}" title="${c.zh}">${c.zh}</a>`
+      `<a class="head-nav-item${c.href === curFile ? ' on' : ''}" href="${esc(c.href)}" title="${esc(c.zh)}">${esc(c.zh)}</a>`
     ).join('');
 
     function layout() {
@@ -80,32 +83,34 @@
   /* ---------- 1.2 窄屏汉堡菜单 ---------- */
   const menuBtn = $('#menuBtn');
   const menuPanel = $('#menuPanel');
+  let menuKeyHandler = null;
   function closeMenu() {
     if (!menuPanel) return;
     menuPanel.hidden = true;
     if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+    // 关闭路径必须统一摘掉 keydown，否则残留监听会在之后任意 Esc 时抢焦点
+    if (menuKeyHandler) { document.removeEventListener('keydown', menuKeyHandler); menuKeyHandler = null; }
   }
   if (menuBtn && menuPanel) {
     const curFile = (location.pathname.split('/').pop() || 'index.html') || 'index.html';
     menuPanel.innerHTML = CATS.map(c =>
-      `<a class="mi${c.href === curFile ? ' on' : ''}" href="${c.href}" style="--tint:${c.tint || ''}">` +
+      `<a class="mi${c.href === curFile ? ' on' : ''}" href="${esc(c.href)}" style="--tint:${esc(c.tint || '')}">` +
       `<span class="mi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${c.icon || ''}</svg></span>` +
-      `<span class="mi-txt"><b>${c.zh}</b><small>${c.en || ''}</small></span></a>`
+      `<span class="mi-txt"><b>${esc(c.zh)}</b><small>${esc(c.en || '')}</small></span></a>`
     ).join('');
     menuBtn.addEventListener('click', e => {
       e.stopPropagation();
       const open = menuPanel.hidden;
-      menuPanel.hidden = !open;
-      menuBtn.setAttribute('aria-expanded', String(open));
-      if (open) {
-        // 搜索若展开则收起，二者互斥
-        if (searchBox && searchBox.classList.contains('open') && typeof window.__closeSearch === 'function') window.__closeSearch();
-        document.addEventListener('keydown', onKey);
-      } else {
-        document.removeEventListener('keydown', onKey);
+      if (!open) { closeMenu(); return; }
+      menuPanel.hidden = false;
+      menuBtn.setAttribute('aria-expanded', 'true');
+      // 搜索若展开则收起，二者互斥
+      if (searchBox && searchBox.classList.contains('open') && typeof window.__closeSearch === 'function') window.__closeSearch();
+      if (!menuKeyHandler) {
+        menuKeyHandler = ev => { if (ev.key === 'Escape') { closeMenu(); menuBtn.focus(); } };
+        document.addEventListener('keydown', menuKeyHandler);
       }
     });
-    function onKey(ev) { if (ev.key === 'Escape') { closeMenu(); menuBtn.focus(); document.removeEventListener('keydown', onKey); } }
     menuPanel.addEventListener('click', e => { if (e.target.closest('.mi')) closeMenu(); });
     document.addEventListener('click', e => {
       if (!e.target.closest('#headMenu')) closeMenu();
@@ -143,7 +148,11 @@
     function syncText() {
       searchBox.classList.toggle('has-text', !!q.value.trim());
     }
-    function hideSuggest() { if (suggest) { suggest.remove(); suggest = null; } }
+    function hideSuggest() {
+      if (suggest) { suggest.remove(); suggest = null; }
+      q.setAttribute('aria-expanded', 'false');
+      q.removeAttribute('aria-activedescendant');
+    }
 
     searchBtn.addEventListener('click', e => {
       e.stopPropagation();
@@ -177,6 +186,8 @@
 
     /* 首页：跨九大类 + 所有词条的全站搜索建议 */
     function buildIndex() {
+      // 优先用预生成的轻量索引（data/search_index.js），缺失时回退到全量数据现场构建
+      if (window.__SEARCH_INDEX__) return window.__SEARCH_INDEX__;
       const idx = [];
       const CATS = window.__CATS__ || [];
       CATS.forEach(c => idx.push({
@@ -209,7 +220,7 @@
           const c = LARK.cats[cid];
           const file = (CATS.find(x => (x.id || x.href.replace('.html', '')) === cid) || {}).href || cid + '.html';
           (c.items || []).forEach(x => idx.push({
-            kind: c.zh.replace(/风格|技法|语言|增强|色彩$/g, '') || '词条',
+            kind: c.zh.replace(/风格|技法|语言|增强$/g, '') || '词条',
             name: x.name, from: c.zh,
             href: file + '#' + x.id,
             ix: [x.id, x.name, x.nameEn, x.group, x.full, x.sample].join(' ').toLowerCase()
@@ -219,6 +230,7 @@
       return idx;
     }
     let index = null;
+    let optSeq = 0;
     function renderHomeSuggest(kw) {
       hideSuggest();
       if (!kw) return;
@@ -227,16 +239,21 @@
       const hits = index.filter(it => terms.every(t => it.ix.includes(t))).slice(0, 30);
       suggest = document.createElement('div');
       suggest.className = 'search-suggest';
+      suggest.id = 'ssList';
+      suggest.setAttribute('role', 'listbox');
       const groups = {};
       hits.forEach(h => { (groups[h.kind] || (groups[h.kind] = [])).push(h); });
       const kinds = Object.keys(groups);
+      optSeq = 0;
       suggest.innerHTML = kinds.length ? kinds.map(k =>
-        `<div class="ss-group">${k} · ${groups[k].length}</div>` + groups[k].map((h, i) =>
-          `<button class="ss-item" data-href="${h.href.replace(/"/g, '&quot;')}">` +
-          `<span class="ss-kind">${k}</span><span class="ss-name">${h.name.replace(/</g, '&lt;')}</span>` +
-          `<span class="ss-from">${h.from}</span></button>`).join('')
+        `<div class="ss-group" role="presentation">${esc(k)} · ${groups[k].length}</div>` + groups[k].map(h =>
+          `<button type="button" class="ss-item" role="option" id="ssOpt${optSeq++}" data-href="${esc(h.href)}">` +
+          `<span class="ss-kind">${esc(k)}</span><span class="ss-name">${esc(h.name)}</span>` +
+          `<span class="ss-from">${esc(h.from)}</span></button>`).join('')
       ).join('') : '<div class="ss-empty">没有匹配的内容，换个词试试</div>';
       document.body.appendChild(suggest);
+      q.setAttribute('aria-expanded', 'true');
+      q.setAttribute('aria-controls', 'ssList');
       const r = searchBox.getBoundingClientRect();
       suggest.style.top = (r.bottom + 8) + 'px';
       suggest.style.right = Math.max(12, window.innerWidth - r.right) + 'px';
@@ -246,6 +263,27 @@
         location.href = item.dataset.href;
       });
     }
+    // 建议面板键盘可达：↑↓ 移动、Enter 跳转
+    q.setAttribute('role', 'combobox');
+    q.setAttribute('aria-autocomplete', 'list');
+    q.setAttribute('aria-expanded', 'false');
+    q.addEventListener('keydown', e => {
+      if (!suggest) return;
+      const opts = [...suggest.querySelectorAll('.ss-item')];
+      if (!opts.length) return;
+      let i = opts.findIndex(o => o.classList.contains('is-active'));
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        const dir = e.key === 'ArrowDown' ? 1 : -1;
+        i = i < 0 ? (dir > 0 ? 0 : opts.length - 1) : (i + dir + opts.length) % opts.length;
+        opts.forEach((o, n) => o.classList.toggle('is-active', n === i));
+        q.setAttribute('aria-activedescendant', opts[i].id);
+        opts[i].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter' && i >= 0) {
+        e.preventDefault();
+        location.href = opts[i].dataset.href;
+      }
+    });
     window.__closeSearch = () => setOpen(false);
   }
 
@@ -341,16 +379,26 @@
   const toTop = $('#toTop');
   if (toTop) {
     const content = $('.content');
+    const smooth = () => (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
     function update() {
       const y = Math.max(window.scrollY || 0, content ? content.scrollTop : 0);
-      toTop.classList.toggle('show', y > (window.innerHeight || 600) * 0.6);
+      const show = y > (window.innerHeight || 600) * 0.6;
+      toTop.classList.toggle('show', show);
+      toTop.tabIndex = show ? 0 : -1; // 隐藏态移出 Tab 序列
     }
-    window.addEventListener('scroll', update, true);
-    window.addEventListener('resize', update);
+    // 捕获阶段会收到页面内任意滚动容器的滚动事件，按帧节流
+    let tticking = false;
+    const onScroll = () => {
+      if (tticking) return;
+      tticking = true;
+      requestAnimationFrame(() => { tticking = false; update(); });
+    };
+    window.addEventListener('scroll', onScroll, true);
+    window.addEventListener('resize', onScroll);
     update();
     toTop.addEventListener('click', () => {
-      if (content && content.scrollTop > 0) content.scrollTo({ top: 0, behavior: 'smooth' });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (content && content.scrollTop > 0) content.scrollTo({ top: 0, behavior: smooth() });
+      window.scrollTo({ top: 0, behavior: smooth() });
     });
   }
 })();

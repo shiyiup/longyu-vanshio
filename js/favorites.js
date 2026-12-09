@@ -12,11 +12,15 @@
   /* ---------- 存储适配器（云端切换点） ---------- */
   const store = {
     load() {
-      try { return JSON.parse(localStorage.getItem(KEY)) || []; }
-      catch (e) { return []; }
+      try {
+        const v = JSON.parse(localStorage.getItem(KEY));
+        if (!Array.isArray(v)) return [];                        // 脏数据不能让后续 map 抛错
+        return v.filter(f => f && typeof f.id === 'string');
+      } catch (e) { return []; }
     },
     save(list) {
-      try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, MAX))); } catch (e) {}
+      try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, MAX))); return true; }
+      catch (e) { return false; }                               // 配额满 / 隐私模式
     }
   };
 
@@ -46,11 +50,16 @@
 
   function toggle(card) {
     const info = cardInfo(card);
-    if (!info) return false;
+    if (!info) return null;
     const i = favs.findIndex(f => f.id === info.id);
+    const prev = favs.slice();
     if (i >= 0) favs.splice(i, 1);
     else favs.unshift(Object.assign({ ts: Date.now() }, info));
-    store.save(favs);
+    if (!store.save(favs)) {
+      favs = prev;                                   // 写入失败回滚，避免界面与存储不一致
+      toast('收藏保存失败：浏览器存储已满或被禁用');
+      return null;
+    }
     syncAll();
     return i < 0;
   }
@@ -59,22 +68,30 @@
   const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.6 2.6 5.3 5.9.9-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.9L12 3.6Z"/></svg>';
 
   function injectCards(root) {
+    const set = ids();                               // 每次注入只建一次集合
     $$('.card[data-id]', root || document).forEach(card => {
-      if ($('.fav-star', card)) {
-        $('.fav-star', card).classList.toggle('on', ids().has(card.dataset.id));
+      const on = set.has(card.dataset.id);
+      let star = $('.fav-star', card);
+      if (star) {
+        star.classList.toggle('on', on);
+        star.setAttribute('aria-pressed', String(on));
+        star.title = on ? '取消收藏' : '收藏';
         return;
       }
-      const star = document.createElement('span');
-      star.className = 'fav-star' + (ids().has(card.dataset.id) ? ' on' : '');
-      star.setAttribute('role', 'button');
+      star = document.createElement('button');
+      star.type = 'button';
+      star.className = 'fav-star' + (on ? ' on' : '');
+      star.setAttribute('aria-pressed', String(on));
       star.setAttribute('aria-label', '收藏');
-      star.title = '收藏';
+      star.title = on ? '取消收藏' : '收藏';
       star.innerHTML = STAR;
       star.addEventListener('click', e => {
         e.preventDefault();
         e.stopPropagation();
         const added = toggle(card);
+        if (added === null) return;                   // 保存失败，toast 已提示
         star.classList.toggle('on', added);
+        star.setAttribute('aria-pressed', String(added));
         star.title = added ? '取消收藏' : '收藏';
         toast(added ? '已收藏' : '已取消收藏');
       });
@@ -152,7 +169,9 @@
       }
     });
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && !sheet.hidden) { e.stopPropagation(); close(); }
+      if (sheet.hidden) return;
+      if (e.key === 'Escape') { e.stopPropagation(); close(); }
+      else if (e.key === 'Tab') trapTab(e);
     });
   }
 
@@ -160,26 +179,42 @@
     buildUI();
     titleEl.textContent = favs.length ? `(${favs.length})` : '';
     emptyEl.hidden = !!favs.length;
+    // 条目用真 button：可聚焦、可键盘触发；删除按钮作为兄弟节点，不嵌套
     listEl.innerHTML = favs.map(f =>
-      '<div class="fav-item" data-open="' + esc(f.id) + '" role="button" tabindex="0">' +
+      '<div class="fav-item">' +
+      '<button type="button" class="fav-open" data-open="' + esc(f.id) + '">' +
       (f.img ? `<img class="fav-thumb" src="${esc(f.img)}" loading="lazy" alt="">` : '<span class="fav-thumb fav-thumb-blank"></span>') +
-      '<div class="fav-txt"><b>' + esc(f.name) + '</b><small>' + esc(f.sub || f.id) +
-      (catName(f.href) ? ' · ' + esc(catName(f.href)) : '') + '</small></div>' +
+      '<span class="fav-txt"><b>' + esc(f.name) + '</b><small>' + esc(f.sub || f.id) +
+      (catName(f.href) ? ' · ' + esc(catName(f.href)) : '') + '</small></span></button>' +
       '<button type="button" class="fav-del" data-del="' + esc(f.id) + '" aria-label="取消收藏">' + STAR + '</button>' +
       '</div>').join('');
   }
 
+  let lastFavTrigger = null;
+  function trapTab(e) {
+    const f = $$('button,[href],[tabindex]:not([tabindex="-1"])', sheet).filter(el => !el.disabled && el.offsetParent !== null);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
   function open() {
     render();
     sheet.hidden = false;
     scrim.hidden = false;
     document.body.classList.add('fav-open');
+    sheet.setAttribute('aria-modal', 'true');
+    lastFavTrigger = document.activeElement;
+    const c = $('.fav-close', sheet);
+    if (c) c.focus({ preventScroll: true });
   }
   function close() {
-    if (!sheet) return;
+    if (!sheet || sheet.hidden) return;
     sheet.hidden = true;
     scrim.hidden = true;
     document.body.classList.remove('fav-open');
+    if (lastFavTrigger && document.body.contains(lastFavTrigger)) lastFavTrigger.focus({ preventScroll: true });
+    lastFavTrigger = null;
   }
 
   /* ---------- 轻提示 ---------- */
@@ -222,7 +257,7 @@
     buildUI();
     injectCards();
     syncAll();
-    mo.observe(document.body, { childList: true, subtree: true });
+    mo.observe($('.content') || document.body, { childList: true, subtree: true });
     handleOpenParam();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

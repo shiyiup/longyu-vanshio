@@ -15,7 +15,7 @@
   /* 语义变量 */
   --bg:var(--paper); --bg-soft:#EBE8DF; --bg-card:#FBF9F4; --bg-elev:#FFFFFF;
   --line:rgba(36,37,34,.14); --line-strong:rgba(36,37,34,.26);
-  --tx:var(--ink); --tx-2:#585950; --tx-3:#8B8B80;
+  --tx:var(--ink); --tx-2:#585950; --tx-3:#6B6B61;
   --accent:var(--cinnabar); --accent-2:var(--sand);
   --grad:linear-gradient(135deg,var(--cinnabar),var(--clay));
   --radius:14px; --head-h:62px; --side-w:254px;
@@ -909,3 +909,52 @@ button{font:inherit}
 [data-theme="dark"] .sidebar{scrollbar-color:#4A4B44 transparent}
 [data-theme="dark"] .sidebar::-webkit-scrollbar-thumb{background:#4A4B44}
 [data-theme="dark"] .sidebar::-webkit-scrollbar-thumb:hover{background:var(--tx-3)}
+
+/* ============ 审查修复补丁（可访问性 / 兼容性 / 移动端） ============ */
+/* 卡片改为 div[role=button]：补字体继承 */
+.card{font:inherit}
+/* 键盘焦点环：原先只有 :hover 反馈 */
+.card:focus-visible,.fav-star:focus-visible,.ss-item:focus-visible,
+.fav-open:focus-visible,.fav-del:focus-visible,.close:focus-visible,
+.mseg:focus-visible,.htool:focus-visible,.mi:focus-visible,
+.cat-card:focus-visible{outline:2px solid var(--cinnabar);outline-offset:2px}
+/* 收藏星标改真 button */
+.fav-star{padding:0}
+/* 收藏条目：整条可点区域改为真 button，删除键作为兄弟节点 */
+.fav-item{cursor:default;gap:8px}
+.fav-open{flex:1;min-width:0;display:flex;align-items:center;gap:11px;
+  background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+/* 搜索建议键盘高亮态 */
+.ss-item.is-active{background:rgba(185,74,59,.08);color:var(--cinnabar)}
+/* 回到顶部：隐藏态移出 Tab 序列与无障碍树（opacity:0 不会） */
+.to-top{visibility:hidden}
+.to-top.show{visibility:visible}
+/* 移动端 100vh 陷阱：地址栏收起时底部被工具栏遮住，改用 dvh，vh 作降级 */
+.lib-page{height:100vh;height:100dvh}
+.shell{height:calc(100vh - var(--head-h));height:calc(100dvh - var(--head-h))}
+/* 清除按钮需要定位上下文，供移动端扩热区 */
+.head-search-clear{position:relative}
+
+@media(max-width:760px){
+  /* 触控热区 ≥44px：小图标用伪元素扩热区，不改视觉尺寸 */
+  .htool,.close,.fav-close,.mcat-sheet-close,.fav-del{min-width:44px;min-height:44px}
+  .fav-star::after,.head-search-clear::after{content:"";position:absolute;inset:-8px}
+  .fav-fab{width:48px;height:48px}
+}
+
+/* color-mix() 无降级时，吸顶条等背景会整条失效变透明 */
+@supports not (color:color-mix(in srgb,#000 50%,#fff)){
+  .mcat-bar{background:var(--bg)}
+  .side-icon{background:var(--bg-soft)}
+  .badge{background:var(--bg-soft);color:var(--tx-2)}
+  .mcat-cat-ico{background:var(--bg-soft)}
+  .mcat-l1.on{background:var(--bg-soft)}
+  .fav-star{background:rgba(251,249,244,.92)}
+}
+
+/* 尊重系统的“减少动态效果”设置：覆盖全站动画与过渡 */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important}
+}

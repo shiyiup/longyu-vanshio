@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /build/
+Disallow: /data/
+Disallow: /docs/
+
+Sitemap: https://wxj.longyu.icu/sitemap.xml
